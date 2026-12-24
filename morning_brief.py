@@ -28,8 +28,11 @@ headlines = [f"• {entry.title}" for entry in feed.entries[:5]]
 message = (
     "☀️ *MORNING NSE MARKET BRIEF* 🇮🇳\n\n"
     "*Benchmark Snapshot:*\n" + "\n".join(index_lines) + "\n\n"
-    "*Top Market Headlines:*\n" + "\n".join(headlines)
+    "*Top Market Headlines:*\n" + "\n".join(headlines) + "\n\n"
+    "📊 *Explore Live NSE Charts, RSI Screener & SIP Tools:*\n"
+    "https://streamlit.app"
 )
+
 
 url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage"
 res = requests.post(url, json={"chat_id": CHAT_ID, "text": message, "parse_mode": "Markdown"})
